@@ -146,7 +146,8 @@ void do_merge(cpp_array<file_info>& files, std::ostream& out, writer_type& write
    //if (check == 1 and sum[spot] >=8 and sum[spot] < 300)
     if (sum.size() ==1)
     {
-	if (sum[0] >=5)
+	// unique-kmer count floor tracks do_merge's `min` (the -m value) instead of a hard-coded 5; min==0 -> default 5
+	if (sum[0] >= (min ? min : 5))
 	{
 		cout << key <<'\t' << sum[spot] << endl;
     	}
